@@ -178,6 +178,47 @@
     });
   }
 
+  var votTodas = null, votFiltro = [], votMostra = 0;
+  function votacoesTodas() {
+    var box = document.getElementById("lista-todas-votacoes");
+    if (!box) return;
+    fetch("dados/votacoes.json").then(function (r) { return r.json(); }).then(function (d) {
+      votTodas = d;
+      d.votacoes.reverse();
+      aplicaVot("");
+      document.getElementById("busca-votacoes").addEventListener("input", function (e) { aplicaVot(e.target.value); });
+      document.getElementById("mais-votacoes").addEventListener("click", function () { desenhaVot(); });
+    }).catch(function () { document.getElementById("votacoes-contagem").textContent = "Não foi possível carregar as votações."; });
+  }
+  function aplicaVot(q) {
+    var t = semAcento(q).trim();
+    votFiltro = votTodas.votacoes.filter(function (v) {
+      if (!t) return true;
+      var txt = semAcento((v.t || "") + " " + (v.p || "") + " " + (v.u2 || "") + " " + fmtData(v.d) + " sessao " + v.s + " " + v.r + " " + (v.nao || []).join(" "));
+      return t.split(/\s+/).every(function (w) { return txt.indexOf(w) > -1; });
+    });
+    document.getElementById("lista-todas-votacoes").textContent = "";
+    votMostra = 0;
+    document.getElementById("votacoes-contagem").textContent = votFiltro.length + " votações encontradas" + (t ? "" : " (as mais recentes primeiro)") + ".";
+    desenhaVot();
+  }
+  function desenhaVot() {
+    var box = document.getElementById("lista-todas-votacoes");
+    votFiltro.slice(votMostra, votMostra + 50).forEach(function (v) {
+      var li = el("li");
+      li.appendChild(el("div", v.t || "Votação sem título coletado (veja a sessão no portal)", "titulo"));
+      if (v.p) li.appendChild(el("div", v.p.length > 200 ? v.p.slice(0, 200) + "…" : v.p, "meta"));
+      var m = el("div", undefined, "meta");
+      m.appendChild(document.createTextNode(fmtData(v.d) + " · sessão " + v.s + (v.u2 ? " · autor: " + v.u2 : "") + " · " + v.r + " · " + v.f + " a favor, " + v.c + " contra, " + v.a + " abstenções, " + v.u + " sem voto registrado · "));
+      var a = el("a", "ver no portal"); a.href = votTodas.links[v.s]; a.target = "_blank"; a.rel = "noopener";
+      m.appendChild(a); li.appendChild(m);
+      if (v.nao && v.nao.length) li.appendChild(el("div", "Contra: " + v.nao.join(", ") + (v.abst && v.abst.length ? ". Abstenção: " + v.abst.join(", ") : "") + ".", "meta"));
+      box.appendChild(li);
+    });
+    votMostra += 50;
+    document.getElementById("mais-votacoes").hidden = votMostra >= votFiltro.length;
+  }
+
   fetch("dados/radar.json")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) {
@@ -188,7 +229,7 @@
       document.getElementById("legislatura").textContent = d.legislatura;
       document.getElementById("fonte").textContent = d.fonte + (d.periodo_votos ? " Presença e votos: sessões de " + d.periodo_votos + "; 'ausente na votação' significa que não houve voto registrado do vereador naquela votação. Proposições: ano de 2026." : "");
       document.getElementById("gerado-em").textContent = fmtData(d.gerado_em);
-      contadores(); grade(); proposicoes(""); sessoesEVotacoes();
+      contadores(); grade(); proposicoes(""); sessoesEVotacoes(); votacoesTodas();
       document.getElementById("busca").addEventListener("input", function (e) { proposicoes(e.target.value); });
     })
     .catch(function (e) {

@@ -15,7 +15,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/estilo.css?v=6">
+  <link rel="stylesheet" href="assets/estilo.css?v=8">
 </head>
 <body>
   <div id="faixa-exemplo" class="faixa" hidden>
@@ -30,7 +30,8 @@
     <nav class="menu"><div class="miolo">
       <a href="#vereadores">Vereadores</a>
       <a href="#busca-secao">Busca por bairro ou rua</a>
-      <a href="#votacoes">Votações</a>
+      <a href="#votacoes">Votações contrárias</a>
+      <a href="#todas-votacoes">Todas as votações</a>
       <a href="#sessoes">Sessões e presenças</a>
       <a href="como-calculamos.html">Como funciona</a>
       <a href="#sobre">Sobre</a>
@@ -58,6 +59,15 @@
       <h2>Votações</h2>
       <p class="ajuda">Só aparecem as sessões em que algum vereador votou contra ou se absteve. Nas demais, todos os votos registrados foram favoráveis. Toque na data para ver os nomes.</p>
       <div id="lista-votacoes"></div>
+    </section>
+
+    <section id="todas-votacoes">
+      <h2>Todas as votações</h2>
+      <p class="ajuda">Cada votação nominal de 2026, com o resultado e a contagem de votos. Digite um assunto, um autor ou uma data (ex.: orçamento, indicação, 07/12).</p>
+      <input type="search" id="busca-votacoes" placeholder="Ex.: orçamento, Eninho, requerimento, 07/12…" aria-label="Buscar nas votações">
+      <p class="ajuda" id="votacoes-contagem">Carregando…</p>
+      <ul id="lista-todas-votacoes" class="proposicoes"></ul>
+      <button type="button" id="mais-votacoes" class="mais" hidden>Mostrar mais</button>
     </section>
 
     <section id="sessoes">
@@ -91,6 +101,6 @@
     <div id="ficha-conteudo"></div>
   </dialog>
 
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/app.js?v=7"></script>
 </body>
 </html>

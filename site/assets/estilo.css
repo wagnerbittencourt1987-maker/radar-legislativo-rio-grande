@@ -39,8 +39,8 @@ h2 { font-family:var(--serif); color:var(--texto); margin:2.2rem 0 .8rem; font-s
 .vereador .partido { display:block; font-size:.85rem; color:var(--cinza); margin:.1rem 0 .25rem; }
 .vereador .linha { display:block; font-size:.8rem; color:var(--cinza); }
 
-#busca { width:100%; padding:.8rem 1rem; font:inherit; border:1px solid var(--linha); border-radius:10px; }
-#busca:focus { outline:2px solid var(--verde); }
+#busca, #busca-votacoes { width:100%; padding:.8rem 1rem; font:inherit; border:1px solid var(--linha); border-radius:10px; }
+#busca:focus, #busca-votacoes:focus { outline:2px solid var(--verde); }
 .proposicoes { list-style:none; padding:0; margin:0; display:grid; gap:.7rem; }
 .proposicoes li { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:.85rem 1rem; }
 .proposicoes .titulo { font-weight:600; color:var(--texto); }
@@ -48,7 +48,7 @@ h2 { font-family:var(--serif); color:var(--texto); margin:2.2rem 0 .8rem; font-s
 
 .sobre { margin:2.5rem 0; padding:1.2rem 1.4rem; background:#fff; border:1px solid var(--linha); border-radius:12px; }
 .sobre h2 { margin-top:0; }
-#busca:focus { outline-color:var(--ouro); }
+#busca:focus, #busca-votacoes:focus { outline-color:var(--ouro); }
 .pequeno { font-size:.8rem; color:var(--cinza); }
 a { color:var(--verde); }
 
@@ -70,3 +70,5 @@ details.sessao summary { cursor:pointer; }
 details.sessao ul { margin:.5rem 0 0; padding-left:1.1rem; font-size:.9rem; }
 details.sessao .pequeno { margin:.5rem 0 0; }
 details.sessao ul.materias { margin:.2rem 0 .5rem; color:var(--cinza); font-size:.85rem; }
+.mais { margin:1rem 0; padding:.7rem 1.4rem; font:inherit; background:var(--escuro); color:#fff; border:none; border-radius:8px; cursor:pointer; }
+.mais:hover { background:#3a332b; }

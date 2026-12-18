@@ -169,6 +169,67 @@ def resumo_sessoes(nomes):
     return saida
 
 
+def todas_votacoes(nomes):
+    """Todas as votações nominais, uma linha cada, com o título lido do portal (dados/brutos/votacoes/titulos/NNN.json).
+    Se o número de itens do portal não bate com o do nosso arquivo e não dá para alinhar pelo resultado, a sessão fica sem título."""
+    n = len(ORDEM)
+    dbase = os.path.join(RAIZ, "dados", "brutos", "votacoes")
+    ids = json.load(open(os.path.join(dbase, "ids-sessoes-2026.json"), encoding="utf-8"))
+    div_titulos = json.load(open(os.path.join(dbase, "titulos-votacoes-divergentes-2026.json"), encoding="utf-8"))
+    saida, sem_titulo = [], []
+    for f in sorted(glob.glob(os.path.join(dbase, "*.txt"))):
+        for lin in open(f, encoding="utf-8"):
+            lin = lin.strip()
+            if not lin or lin.startswith("#"):
+                continue
+            sessao, data, p, vs = lin.split("|", 3)
+            sessao = int(sessao)
+            votac = []
+            for v in [x for x in vs.split(";") if x]:
+                corpo, _, rep = v.partition("*")
+                lab, seq = corpo.split(":")
+                for _ in range(int(rep) if rep else 1):
+                    votac.append((lab, seq.ljust(n, "-")))
+            itens = []
+            cam = os.path.join(dbase, "titulos", "%03d.json" % sessao)
+            if os.path.exists(cam):
+                itens = [i for i in json.load(open(cam, encoding="utf-8"))["itens"] if "Nominal" in i.get("tipo", "")]
+            usar = None
+            if len(itens) == len(votac):
+                usar = itens
+            elif itens and len(itens) > len(votac):
+                # tenta tirar os itens a mais mantendo a sequência de resultados (A = aprovado, R = rejeitado)
+                alvo = "".join(l for l, _ in votac)
+                letras = ["A" if i["resultado"].startswith("APROV") else "R" for i in itens]
+                import itertools
+                for tirar in itertools.combinations(range(len(itens)), len(itens) - len(votac)):
+                    rest = [k for k in range(len(itens)) if k not in tirar]
+                    if "".join(letras[k] for k in rest) == alvo:
+                        usar = None  # ambíguo se houver mais de uma solução: só aceita se única
+                        sols = [c for c in itertools.combinations(range(len(itens)), len(itens) - len(votac))
+                                if "".join(letras[k] for k in range(len(itens)) if k not in c) == alvo]
+                        if len(sols) == 1:
+                            usar = [itens[k] for k in range(len(itens)) if k not in sols[0]]
+                        break
+            if usar is None:
+                sem_titulo.append(sessao)
+            for k, (lab, seq) in enumerate(votac):
+                if seq.count("U") >= 19:
+                    continue
+                reg = {"s": sessao, "d": data, "r": "Aprovado" if lab == "A" else "Rejeitado" if lab == "R" else lab,
+                       "f": seq.count("F"), "c": seq.count("C"), "a": seq.count("A"), "u": seq.count("U")}
+                if usar:
+                    reg["t"], reg["p"] = usar[k]["titulo"], usar[k]["desc"][:220]
+                    reg["u2"] = usar[k]["autor"]
+                elif f"{sessao}:{k}" in div_titulos:
+                    reg["t"], reg["u2"] = div_titulos[f"{sessao}:{k}"]["titulo"], div_titulos[f"{sessao}:{k}"]["autor"]
+                if reg["c"] or reg["a"]:
+                    reg["nao"] = [nomes[ORDEM[i]] for i, c in enumerate(seq) if c == "C"]
+                    reg["abst"] = [nomes[ORDEM[i]] for i, c in enumerate(seq) if c == "A"]
+                saida.append(reg)
+    return saida, sem_titulo, ids
+
+
 def main():
     todos = {}
     for f in sorted(glob.glob(os.path.join(RAIZ, "dados", "brutos", "proposicoes", "*.csv"))):
@@ -271,6 +332,13 @@ def main():
         json.dump(radar, open(os.path.join(RAIZ, "site", "dados", "radar.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
         print("\nGravado site/dados/radar.json")
+        vt, sem_t, ids = todas_votacoes({v["id"]: v["nome"] for v in ver})
+        base = "https://cmriogrande.cittatec.com.br/citta/portal-legislativo/sessoes/plenarias/detalhe/"
+        json.dump({"gerado_em": datetime.date.today().isoformat(), "links": {k: base + str(v) for k, v in ids.items()},
+                   "sem_titulo": sem_t, "votacoes": vt},
+                  open(os.path.join(RAIZ, "site", "dados", "votacoes.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        com_t = sum(1 for x in vt if "t" in x)
+        print(f"Gravado site/dados/votacoes.json: {len(vt)} votações, {com_t} com título; sessões sem título: {sem_t}")
 
 
 if __name__ == "__main__":
