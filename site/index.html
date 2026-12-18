@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Legislativo de Rio Grande (RS)</title>
+  <meta name="description" content="O que fazem os vereadores de Rio Grande (RS): presenças, propostas e votos, só com documentos oficiais da Câmara Municipal.">
+  <link rel="stylesheet" href="assets/estilo.css?v=6">
+</head>
+<body>
+  <div id="faixa-exemplo" class="faixa" hidden>
+    DADOS DE EXEMPLO — nomes e números fictícios, só para testar o layout.
+  </div>
+
+  <header class="topo">
+    <div class="miolo topo-linha">
+      <span class="marca">Wagner Bittencourt<small>Radar Legislativo · projeto cidadão</small></span>
+      <span class="cidade"><small>RADAR LEGISLATIVO</small>Rio Grande–RS</span>
+    </div>
+    <nav class="menu"><div class="miolo">
+      <a href="#vereadores">Vereadores</a>
+      <a href="#busca-secao">Busca por bairro ou rua</a>
+      <a href="#votacoes">Votações</a>
+      <a href="#sessoes">Sessões e presenças</a>
+      <a href="como-calculamos.html">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+    </div></nav>
+  </header>
+
+  <div class="abertura">
+    <div class="miolo">
+      <h1>O que fazem os vereadores de Rio Grande</h1>
+      <p class="lead">Presenças, propostas e votos de cada vereador, só com documentos oficiais da Câmara Municipal. Toque em um nome para ver a ficha. Os vereadores aparecem em ordem alfabética: aqui não há nota nem ranking.</p>
+      <p class="periodo">Período consultado: <strong id="periodo"></strong> · legislatura <span id="legislatura"></span></p>
+    </div>
+  </div>
+
+  <main class="miolo">
+    <section class="contadores" id="contadores" aria-label="Números gerais"></section>
+
+    <section id="vereadores">
+      <h2>Vereadores em 2026</h2>
+      <p class="ajuda">Inclui quem esteve em exercício em parte do ano. <a href="como-calculamos.html">Veja como calculamos cada número</a>.</p>
+      <div class="grade" id="grade-vereadores"></div>
+    </section>
+
+    <section id="votacoes">
+      <h2>Votações</h2>
+      <p class="ajuda">Só aparecem as sessões em que algum vereador votou contra ou se absteve. Nas demais, todos os votos registrados foram favoráveis. Toque na data para ver os nomes.</p>
+      <div id="lista-votacoes"></div>
+    </section>
+
+    <section id="sessoes">
+      <h2>Sessões e presenças</h2>
+      <p class="ajuda">Das mais recentes para as mais antigas. Toque na data para ver quem faltou.</p>
+      <div id="lista-sessoes"></div>
+    </section>
+
+    <section id="busca-secao">
+      <h2>Procure pelo seu bairro ou rua</h2>
+      <p class="ajuda">Digite um nome de rua, bairro ou assunto e veja as proposições que falam dele.</p>
+      <input type="search" id="busca" placeholder="Ex.: Avenida, Cassino, iluminação…" aria-label="Buscar nas proposições">
+      <p class="ajuda" id="busca-contagem"></p>
+      <ul id="lista-proposicoes" class="proposicoes"></ul>
+    </section>
+
+    <section class="sobre" id="sobre">
+      <h2>Sobre este projeto</h2>
+      <p><strong>Responsável:</strong> <span id="responsavel">Wagner Bittencourt, Rio Grande (RS)</span></p>
+      <p><strong>Transparência:</strong> este site é mantido por Wagner Bittencourt, que atua na política em Rio Grande. Os dados são oficiais, cada número tem link para a fonte e os cálculos estão explicados e abertos para conferência.</p>
+      <p><strong>Fonte oficial dos dados:</strong> Câmara Municipal de Rio Grande — <a href="https://www.riogrande.rs.leg.br">riogrande.rs.leg.br</a>. Cada número e cada matéria tem link para o documento oficial.</p>
+      <p><a href="como-calculamos.html"><strong>Como calculamos os números</strong></a> e o que eles não mostram.</p>
+      <p>Este site não é da Câmara, não dá nota, não faz ranking e não avalia o desempenho de ninguém. Só organiza informação pública.</p>
+      <p><strong>Encontrou um erro?</strong> <span id="canal-correcao">Mande uma mensagem de WhatsApp para Wagner Bittencourt: <a href="https://wa.me/5553999480446">(53) 99948-0446</a>. Diga qual número ou qual sessão está errado e, se puder, o link da fonte.</span></p>
+      <p class="pequeno">Fonte dos dados deste arquivo: <span id="fonte"></span> Atualizado em <span id="gerado-em"></span>.</p>
+    </section>
+  </main>
+
+  <dialog id="ficha">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div id="ficha-conteudo"></div>
+  </dialog>
+
+  <script src="assets/app.js?v=5"></script>
+</body>
+</html>

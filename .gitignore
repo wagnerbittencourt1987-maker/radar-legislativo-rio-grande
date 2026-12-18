@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+# notas internas: não vão para o site público
+ESTADO.md
+docs/pedido-dados-camara-RASCUNHO.md
+dados/brutos/proposicoes/

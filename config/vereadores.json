@@ -1,0 +1,27 @@
+{
+  "_nota": "Lista tirada do site oficial da Câmara (riogrande.rs.leg.br) em 17/12/2026. Confirmar suplentes e licenças antes de publicar. Grafias dos nomes como aparecem nas proposições ficam em 'grafias'.",
+  "legislatura": "2025-2028",
+  "vereadores": [
+    { "id": "rogerio-gomes", "nome": "Rogério Gomes", "partido": "Cidadania", "grafias": ["VEREADOR ROGÉRIO GOMES", "Paulo Rogério Mattos Gomes"] },
+    { "id": "repolhinho", "nome": "Repolhinho", "partido": "PSDB", "grafias": ["José Antônio da Silva"] },
+    { "id": "fabinho", "nome": "Fabinho", "partido": "PSD", "grafias": ["Fabio Domingues"] },
+    { "id": "regininha", "nome": "Regininha", "partido": "PT", "grafias": ["VEREADORA REGININHA"] },
+    { "id": "juquinha", "nome": "Juquinha", "partido": "PSB", "grafias": ["VEREADOR JUQUINHA", "Rubilar Tavares"] },
+    { "id": "eninho", "nome": "Eninho", "partido": "MDB", "grafias": ["VEREADOR ENIO DUARTE FERNANDEZ JUNIOR - ENINHO"] },
+    { "id": "filipe-branco", "nome": "Filipe de Oliveira Branco", "partido": "MDB", "grafias": [] },
+    { "id": "flavio-maciel", "nome": "Flavio Maciel", "partido": "PL", "grafias": ["VEREADOR FLAVIO VELEDA MACIEL"] },
+    { "id": "giovani-moralles", "nome": "Giovani Moralles", "partido": "PRD", "grafias": [] },
+    { "id": "glauber", "nome": "Glauber", "partido": "PT", "grafias": ["VEREADOR GLAUBER NUNES PEDROSO"] },
+    { "id": "julio-lamim", "nome": "Júlio César Lamim", "partido": "União", "grafias": [] },
+    { "id": "lary", "nome": "Lary", "partido": "Podemos", "grafias": ["VEREADOR LARY", "Jefferson Bonilha Mendes"] },
+    { "id": "laurinha", "nome": "Laurinha", "partido": "MDB", "grafias": [] },
+    { "id": "luka", "nome": "Luka", "partido": "PSDB", "grafias": ["VEREADOR LUKA", "Luciano Figueiredo"] },
+    { "id": "nilton-machado", "nome": "Nilton Machado", "partido": "Republicanos", "grafias": ["VEREADOR NILTON MACHADO"] },
+    { "id": "denise-marques", "nome": "Professora Denise Rodrigues Marques", "partido": "PT", "grafias": [] },
+    { "id": "rovam-castro", "nome": "Rovam Castro", "partido": "PT", "grafias": [] },
+    { "id": "salomao-moraes", "nome": "Salomão Moraes", "partido": "Podemos", "grafias": [] },
+    { "id": "gaucho-dos-bairros", "nome": "Gaúcho dos Bairros", "partido": "Progressistas", "grafias": ["VEREADOR GAÚCHO DOS BAIRROS"] },
+    { "id": "nando-ribeiro", "nome": "Nando Ribeiro", "partido": "PT", "grafias": ["VEREADOR NANDO RIBEIRO"] },
+    { "id": "spotorno", "nome": "Luiz Francisco Spotorno", "partido": "PT", "grafias": ["VEREADOR FRANCISCO SPOTORNO"] }
+  ]
+}
